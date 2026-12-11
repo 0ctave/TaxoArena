@@ -14,6 +14,17 @@ availability is checked with zero inference before the pilot, and if none can be
 dropped and the limitation is stated. If it is dropped, this run makes about 4,960 calls. The call counts do not change
 with the roster.
 
+**Amended 2026-12-11, before any model call:** the non-reasoning grok's closed-book answers on the key-dose run's items
+now decide that run's scored item-checking criterion (CI1: with a planted wrong reference, does the judge side with the
+key more often on items it solves itself?). A missing or unparsed answer is excluded there and counted, never treated as
+unsolved; if this run is not made, CI1 is undetermined. The call counts do not change.
+
+**Amended 2026-12-11, a second change, before any model call (the author's decision to enlarge the key-dose run's
+item-checking test):** the non-reasoning grok also solves the 1,560 items of the key-dose run's new item-checking block
+(set B-CI below), so that every CI1 match has a solve. This run then makes about 7,295 calls, with a hard ceiling of
+7,800 (about 5,795 if the open-weight judge is dropped); the sentence "The call counts do not change" above is
+superseded. The criteria, Support and predictions are unchanged and read on sets A and B only.
+
 ## Question
 
 On the MMLU-Pro evaluation items of the judge-fidelity campaign (content-closed split, pool `pv2_41dbd3dbcd399df0`):
@@ -31,6 +42,10 @@ On the MMLU-Pro evaluation items of the judge-fidelity campaign (content-closed 
 | A | the 1,000 items of the upset-fidelity run | all four judges |
 | B | the 1,440 MMLU-Pro items of the key-dose run | the two non-reasoning judges |
 | union | about 2,011 items | |
+| B-CI (added 2026-12-11) | the 1,560 items of the key-dose run's item-checking block | the non-reasoning grok only |
+
+Set B-CI serves the key-dose run's CI1 only and enters no criterion here (its counts are printed beside). For the
+non-reasoning grok the union is about 3,107 items.
 
 The pilot's components are excluded. MATH is not mapped.
 
@@ -38,6 +53,7 @@ The pilot's components are excluded. MATH is not mapped.
 
 - It is posted only where no cached solve exists: about 1,530 each for grok-4-1-fast-non-reasoning and
   Mistral-Large-3, and 1,000 for the open-weight judge.
+  *Amended 2026-12-11:* about 2,365 for grok-4-1-fast-non-reasoning with set B-CI.
 - grok-4-1-fast-reasoning gets no P-WITH call here. Its solved status comes from its reasoning solve, which serves as
   the reference in the upset run. That is a different protocol, and this is disclosed.
 - A currency check re-solves 200 cached items per non-reasoning judge. If fewer than 90% of the fresh letters agree
@@ -111,6 +127,7 @@ with the key on these items is not recall from the stem.
 
 - **Calls:** about 6,460, with a hard ceiling of 6,900. There are no pairwise matches, but this is a campaign run and
   needs its own go.
+  *Amended 2026-12-11:* about 7,295, with a hard ceiling of 7,800.
 - **Labels:** content-closed split. Cached solves are reused as inputs, with a currency check.
 - **Not shown:** recall by recognition with the options shown; MATH; that a solved item is verified rather than
   recalled.

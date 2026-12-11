@@ -88,3 +88,27 @@ probabilities are scored by the Brier score):
 - **Calls:** run R 4,800 and run L 7,200 judge calls (plus at most 1,800 paraphrase calls). Each run is under the
   4,000-match rule, but each needs its own go inside the campaign.
 - **Not shown:** effects under no reference or under a reasoning reference; other judges; that length bias is absent.
+
+## Amendment 2026-12-11 (pre-data; before any code or model call)
+
+A support check under the campaign's multiplicity correction, done as arithmetic on the registered quantities (no data
+read). The campaign states five primaries as established only if they survive Holm at alpha 0.05 over the five
+one-sided p-values. At their registered predictions and planning standard errors, the other four primaries are
+almost always tested before this one, so RL1 is tested at level 0.025 (the level its own 95% interval already uses) in
+most cases. Hence the multiplicity correction does not change RL1's verdict line; its design effect does.
+
+| design effect of RL1 | 1.00 | 1.45 (declared) | 1.73 | 1.885 | 2.00 | 2.727 |
+|---|---|---|---|---|---|---|
+| power at the predicted 0.05, own interval and Holm jointly | 0.958 | 0.865 | 0.801 | 0.767 | 0.742 | 0.608 |
+
+RL1 is scoreable under Holm iff the design effect is below 1.73 (closed form 1.7324). Values measured on an earlier
+content-closed run of the same recipe (1.885 and 2.727) would make it descriptive only.
+
+**Rule fixed now, before run R's go.** The design effect measured by the pilot of the judge-fidelity campaign (the
+crossed design effect of its verdict indicators, the larger of two, transported to RL1; 2.727 if the pilot produces
+none) is compared with 1.73.
+- Below 1.73: run R proceeds as registered.
+- At or above 1.73: run R is not run as registered. The author chooses between re-sizing it to
+  ceil(480 x DEFF / 1.7324) MMLU-Pro matches per judge family (8 x (n + 120) calls; for example 523 matches and 5,144
+  calls at 1.885, 756 and 7,008 at 2.727) and declining it (RL1 then leaves the multiplicity family).
+- RL1's words, predictions and falsifier, and run L, are unchanged.

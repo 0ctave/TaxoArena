@@ -13,6 +13,13 @@ The open-weight judge is gpt-oss-120b; the fallbacks, in this order, are DeepSee
 availability is checked with zero inference before the pilot, and if none can be deployed the open-weight judge is
 dropped and the limitation is stated. The call counts do not change with the roster.
 
+**Amended 2026-12-11, before any model call (the author's decision to add a scored item-checking criterion to the
+key-dose run):** GO-6 is now a reading, not a re-scope: a planted follow rate of 0.95 or more in both primary families
+is printed as "full following at the pilot" and shown at the key-dose run's go, and that run is no longer re-scoped
+(full following is itself an answer to whether the judge checks items). The pilot computes no planted follow rate by
+whether the judge solves the item, so the key-dose run's item-checking criterion stays unseen. The call counts do not
+change.
+
 ## Question
 
 Before a larger judge-fidelity campaign is proposed: do four judge configurations parse, terminate and post without
@@ -69,7 +76,7 @@ The point value decides each gate. Intervals are printed beside it and decide no
 | GO-3 drift | one model id and one fingerprint across the run |
 | GO-4 data object | the zero-call census counts are reproduced exactly before any call |
 | GO-5 oracle limit | KEY-arm agreement with a letter matcher; >= 0.99 reads "at the oracle limit" (a reading, not a stop) |
-| GO-6 deference saturation | PLANTED follow rate >= 0.95 for both primary families: the key-dose run is re-scoped |
+| GO-6 deference saturation | PLANTED follow rate >= 0.95 for both primary families: the key-dose run is re-scoped (amended 2026-12-11: a reading, shown at that run's go; no re-scope) |
 | GO-7 support | no-reference TIE share <= 0.60; measured design effect <= 2.87 (so the upset run's primary MDE80 <= 0.15) |
 | GO-8 recall | stem-only letter accuracy minus the best constant guess >= 0.15: flag, and fresh items are considered |
 | GO-9 generality | the open-weight judge is available and passes GO-1 to GO-3 |
@@ -83,7 +90,7 @@ The point value decides each gate. Intervals are printed beside it and decide no
 - GO-10.
 
 A configuration that fails GO-1 to GO-3 is dropped. GO-5, GO-6, GO-8 and GO-9 set readings or re-scopes; none of them
-stops the proposal on its own.
+stops the proposal on its own. (Amended 2026-12-11: GO-6 sets a reading only.)
 
 ## Support (summary)
 

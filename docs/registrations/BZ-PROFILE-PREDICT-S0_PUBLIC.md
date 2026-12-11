@@ -7,6 +7,26 @@ predictions and the falsifiers. Any difference between it and the full text will
 It is stage S0 of a follow-up test of a local, unreleased project (benchzoom), BZ-PROFILE-PREDICT, whose own excerpt
 describes the design.
 
+**Amended 2026-12-11, before any code was written for S0 (the author's decision), after the parent's run.** The parent's
+run found its pooling-strength estimate at the boundary (no pooling) in every fold on MMLU-Pro, which makes the C3
+contrast identically zero there whatever the model-specific variance is. Because S0 reads the same MMLU-Pro items, its
+C3 would have been a criterion that cannot fail. Four changes, made before any S0 response was read:
+
+1. C3 is decided on P3-MM: P3 with its pooling strength fixed per fold by a split-half moment estimate of the
+   model-specific variance (fit items of each cell split into two seeded halves, 20 times; each half's per-model accuracy
+   centred over models so that item difficulty cancels; the covariance of the two halves is the variance; strength =
+   p(1 - p) / variance - 1 at the fold's pooled rate; a variance at or below zero means no pooling, counted). The
+   registered maximum-likelihood C3, its count of boundary folds and a fixed-strength line (64 / 256 / 1,024) are
+   printed beside as descriptive.
+2. Skill vs topic (D3) becomes descriptive: PS6 is not scored and F-4 is not a falsifier.
+3. C4: if S0's maximum-likelihood C3 is at the boundary in every fold, as the parent's was, C4's C3 leg is recorded as
+   unchanged but vacuous and C4 is scored on its C1 leg alone (PS10's C3 part likewise).
+4. PS4 is restated on the moment estimate: median over 50 folds in [256, 4,096] on MMLU-Pro and [16, 4,096] on BBH; it is
+   not blind to the parent's run.
+
+C3's planning Support is unchanged (the parent's declared variance components) and C3 stays scoreable on both datasets.
+This amended excerpt is published before S0 is run.
+
 ## Question
 
 BZ-PROFILE-PREDICT asks, on 23 MMLU-Pro models, whether a model's accuracy in a fine text cell predicts its correctness
@@ -56,9 +76,11 @@ equal the parent's, cell for cell. (2) The new code on those 23 models must repr
 - δ = 0.0035 nats per (model, item) on MMLU-Pro and 0.0045 on BBH: the planning minimum detectable effect at 80%
   power at 126 / 125 models, rounded up.
 - C1 (MMLU-Pro, deciding) and C2 (BBH): P3 vs P1. C3 (both): P3 vs P1C, the model-specific profile.
+  *Amended 2026-12-11:* C3 reads P3-MM vs P1C (see the amendment above); P3 vs P1C is printed beside, descriptive.
 - C4 (comparability, MMLU-Pro): the C1 and C3 words at the parent's δ = 0.0065, set beside the parent's words.
   C4 holds iff no word flips (BETTER vs NO BETTER) and none is lost to UNDETERMINED. It fails iff a word flips. It is
   UNDETERMINED otherwise (a word lost to UNDETERMINED, none flipped).
+  *Amended 2026-12-11:* if the C3 leg is at the boundary on both S0 and the parent, C4 is scored on its C1 leg alone.
 
 Descriptive: depth 2-4 cells, the rewritten-MMLU rows apart from the rest, the twin-free items, pooling, skill vs topic,
 IRT, the declared labels and S-ROUTE (routing new items through a map built without their text, repetition 0).
@@ -78,10 +100,13 @@ carries the label.
 | C3 MMLU-Pro / BBH | 0.00030 / 0.00044 | 88.9 / 91.5 | 10,204 / 4,724 | 0.00083 / 0.00122 | SCOREABLE |
 
 The realised bootstrap SE is reported. A planning SE that is too small can only turn a word into UNDETERMINED.
+*Amended 2026-12-11:* the C3 row now applies to P3-MM vs P1C, with the same declared components and the same values.
 
 ## Already known before this registration (pre-observed, not evidence of this test)
 
 - The parent is built but not run: no contrast of it exists, and these predictions are blind to it.
+  *Amended 2026-12-11:* the parent has since run; the amendment above was written after its outcome, and PS4's
+  restated bands are not blind to it. The other predictions are unchanged.
 - 320 of the pool's models were read before on MMLU-Pro (a model-specific gain of about 5e-5 nats per (model, item) on
   sealed items, not supported). BBH's working rows were read before for exploratory tree readouts.
 - The roster was chosen from metadata only (names, architecture, size, flags, dates), with no score column read.
@@ -93,11 +118,15 @@ The realised bootstrap SE is reported. A planning SE that is too small can only 
 - PS2 C2 BBH G(P3 vs P1) +0.010 [+0.003, +0.030]; word BETTER at 0.0045 (forecast BETTER 0.55, UNDETERMINED 0.25,
   NO BETTER 0.20).
 - PS3 C3 G(P3 vs P1C): MMLU-Pro +0.0003 [−0.0005, +0.0015] and BBH +0.0005 [−0.0005, +0.0020], word NO BETTER on both.
+  *Amended 2026-12-11:* read on P3-MM vs P1C; bands and word unchanged.
 - PS4 Pooling strength (P3 on T2, median over 50 folds): MMLU-Pro in [64, 1,024]; BBH in [16, 1,024] (infinity outside
   both bands).
+  *Amended 2026-12-11:* restated on the moment estimate: MMLU-Pro in [256, 4,096], BBH in [16, 4,096] (infinity outside
+  both); the maximum-likelihood median is printed beside, not scored.
 - PS5 Pooling: G(P2 vs P1) MMLU-Pro −0.002 [−0.015, +0.008]; BBH −0.004 [−0.020, +0.006].
 - PS6 Skill vs topic: G(P4 vs P3) MMLU-Pro −0.003 [−0.012, +0.003] and BBH −0.002 [−0.012, +0.004], word NO BETTER on
   both. G(P4 vs P2) MMLU-Pro +0.004 [−0.006, +0.015]; BBH +0.004 [−0.006, +0.018].
+  *Amended 2026-12-11:* not scored (descriptive).
 - PS7 IRT: G(P5 vs P1) MMLU-Pro +0.006 [−0.004, +0.020], BBH +0.004 [−0.006, +0.015]; G(P3 vs P5) MMLU-Pro +0.008
   [−0.002, +0.020], BBH +0.005 [−0.005, +0.015].
 - PS8 Declared label (MMLU-Pro): G(P1L vs P1) +0.012 [+0.004, +0.030]; G(P3 vs P1L) +0.003 [−0.006, +0.012].
@@ -106,6 +135,7 @@ The realised bootstrap SE is reported. A planning SE that is too small can only 
 - PS10 More models do not change the words: C4 holds, any parent UNDETERMINED among C1 / C3 is resolved (C1 to BETTER,
   C3 to NO BETTER), and the MMLU-Pro gain differs from the parent's by at most 0.005. One prediction, held iff all three
   parts hold.
+  *Amended 2026-12-11:* its C3 part follows C4's boundary rule.
 - PS11 Depth (MMLU-Pro): the depth-2 cells carry 0.30 to 0.90 of the full fine-cell gain; depth 4 carries at least as
   much as depth 2.
 - PS12 The gain is larger on the non-MMLU-derived MMLU-Pro items than on the rewritten-MMLU ones, by +0.002 to +0.020.
@@ -116,6 +146,7 @@ The realised bootstrap SE is reported. A planning SE that is too small can only 
 - F-2: C3 BETTER on either dataset: a model-specific profile below the subject predicts new items.
 - F-3: C4 fails (a word flips): the parent's word does not carry to 126 models (size and composition are confounded).
 - F-4: skill cells BETTER than topic cells on either dataset.
+  *Amended 2026-12-11:* no longer a falsifier; the skill-vs-topic word is printed and overturns nothing.
 
 ## IM-2, later (rule fixed now)
 

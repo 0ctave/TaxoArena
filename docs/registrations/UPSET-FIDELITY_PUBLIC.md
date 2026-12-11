@@ -14,6 +14,12 @@ availability is checked with zero inference before the pilot, and if none can be
 dropped and the limitation is stated. If it is dropped, this run makes 19,800 judge calls (9,900 dual-order judgements).
 The call counts do not change with the roster.
 
+**Amended 2026-12-11, before any model call (the author's decision to add a scored item-checking criterion):** F-UF1's
+reading is narrowed: it would overturn the strength-prior reading of judge agreement in the thesis (history); it does
+not overturn the recorded outcome of STRENGTH-PRIOR-K46, which is not a strength-prior reading. Whether the judge checks
+items itself is decided by a scored criterion of the key-dose run (CI1); here the judge-solved readouts stay
+descriptive, and one is added (below). The call counts do not change.
+
 ## Question
 
 The question is asked on MMLU-Pro matches from a content-closed split (pool `pv2_41dbd3dbcd399df0`), with 37
@@ -84,6 +90,8 @@ The words are checked in this order:
 
 - judge-solved against unsolved items;
 - reference right against reference wrong;
+- with the reference, upsets whose reference is wrong, split by whether the judge solves the item itself (added
+  2026-12-11; the natural-reference counterpart of the key-dose run's CI1);
 - length strata;
 - near-empty answers;
 - the 40-model roster (sensitivity);
@@ -133,7 +141,8 @@ the Brier score. Unless stated, the judge is the non-reasoning grok.
 ## Falsifiers
 
 - **F-UF1:** U1 reads PRIOR-FREE or ANTI-PRIOR. Within an item, the verdict would then not favour the generally
-  stronger contestant's answer.
+  stronger contestant's answer. (Amended 2026-12-11: this overturns the strength-prior reading of judge agreement in
+  the thesis, history; it does not overturn STRENGTH-PRIOR-K46's recorded outcome. The firing rule is unchanged.)
 - **F-UF2:** U3 reads REF-HURTS.
 
 ## Calls, stopping, labels, limits

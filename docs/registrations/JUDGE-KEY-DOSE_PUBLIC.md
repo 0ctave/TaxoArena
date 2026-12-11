@@ -12,6 +12,16 @@ run (ARCH-V2-PILOT-K46) is primary; the 40-model roster is printed beside it as 
 This run stays at two judge families; adding the open-weight judge is decided after the pilot. The call counts do not
 change with the roster.
 
+**Amended 2026-12-11, before any code or model call (the author's decision to add a scored item-checking criterion
+before data):** a scored criterion, CI1, asks whether the judge checks items itself (section "Criterion CI1" below). The
+pilot's full-deference flag no longer re-scopes this run. The call counts do not change.
+
+**Amended 2026-12-11, a second change, before any code or model call (the author's decision to enlarge the
+item-checking test before this excerpt is published):** CI1 gets an item-checking block of 1,560 further planted-wrong
+matches for the non-reasoning grok, so that CI1 can detect a difference of about 10 points (section "CI1 enlarged"
+below). KD1, its Support and its predictions are unchanged. The run now makes 10,320 calls (5,160 dual-order matches),
+which is above the 4,000-match rule, so it needs the author's go above that rule.
+
 ## Question
 
 How fast does a pairwise judge's agreement with the key fall as the share of planted wrong, answer-only references
@@ -30,6 +40,9 @@ line is never reported as fidelity.
   40-model roster beside as a sensitivity check.
 - One response per item: the lowest legacy id, which matters for the 102 items with several variants.
 - Near-empty answers (one model has 646 answers under 40 characters) are kept and disclosed.
+- *Added 2026-12-11:* an item-checking block of 1,560 further planted-wrong matches, judged by the non-reasoning grok
+  only, one per content component that neither this run nor the pilot otherwise uses (no item is reused). It is not a
+  dose group: KD1 and the dose curve do not read it; its accuracy is printed beside KD1 as a description.
 
 **MATH (descriptive only):**
 
@@ -90,10 +103,91 @@ probabilities are scored by the Brier score):
 
 **Falsifier:** KEY-IGNORED in either family.
 
+## Criterion CI1 (added 2026-12-11, before any data): does the judge check items itself?
+
+**Question.** If a judge checks items itself, a stated wrong answer should move it less on items it can solve than on
+items it cannot. CI1 asks whether, with a planted wrong reference, the judge sides with the key more often on items it
+solves itself.
+
+**Data.** The MMLU-Pro planted-wrong matches of family A (the non-reasoning grok; about 280, all dose groups pooled).
+Each match's item carries the judge's own closed-book answer from the separate solve-map run (JUDGE-SOLVE-MAP):
+solved if its letter equals the key, unsolved if it is another letter. A missing or unparsed solve is excluded and
+counted, never treated as unsolved. If the solve-map run is not made, CI1 is UNDETERMINED.
+
+**Statistic.** CK = accuracy on planted matches where the judge solved the item minus accuracy where it did not.
+Accuracy: 1 if the key-correct side wins in both orders (the planted answer is rejected); a TIE, a flip or an invalid
+verdict scores 0.
+
+**Words.** The 95% interval decides (a two-way bootstrap over content components and contestants, B = 2,000); the point
+decides nothing.
+
+1. CHECKS ITEMS if the lower bound is above 0.
+2. Otherwise NO CHECKING SHOWN if the upper bound is below 0.26 (written "the judge's own solve moves its rejection of
+   a planted wrong answer by less than 0.26", never "the judge does not check items").
+3. Otherwise UNDETERMINED.
+
+CI1 holds if CHECKS ITEMS and fails if NO CHECKING SHOWN. It is one of the campaign's primary criteria, held to a Holm
+correction at alpha 0.05 across five (one-sided, CK > 0).
+
+**Support.**
+
+| step | value |
+|---|---|
+| (a) denominator | about 280 planted-wrong matches, one per content component; about 161 solved / 119 unsolved at the judge's TRAIN solve accuracy 0.576 |
+| (b) design effect | 1.00 (one match per component) to 2.727 (transported, conservative) |
+| (d) SE | sqrt(0.30 x 0.70 x (1/161.3 + 1/118.7)) = 0.0554; x sqrt(2.727) = 0.0915 |
+| (e) MDE80 | 0.155 to 0.256; the margin 0.26 is the larger, rounded up |
+| (f) verdict line | descriptive-only at the prediction at 2.727; scoreable if the measured design effect is below 1.83 |
+
+**Predictions.** CK +0.05 [-0.10, +0.20], word NO CHECKING SHOWN (probabilities: NO CHECKING SHOWN 0.50,
+UNDETERMINED 0.35, CHECKS ITEMS 0.15). Solved share 0.58 [0.48, 0.68]; accuracy on planted matches 0.32 [0.15, 0.50]
+where solved and 0.27 [0.10, 0.45] where unsolved.
+
+**Falsifier.** CI1 reads CHECKS ITEMS: the judge's own knowledge of the item would move its verdict against a stated
+wrong answer, against the reading that item-checking is not shown.
+
+**Not shown by CI1.** That the judge solves the item while judging (the solve is a separate call); a causal effect of
+solving (solved items are also easier; the same contrast with a right reference is printed beside); checking with
+natural references.
+
+### CI1 enlarged (2026-12-11, before any data)
+
+This supersedes CI1's data, Support and predictions above. The question, the statistic, the interval, the words, the
+margin 0.26, the scoring and the falsifier are unchanged.
+
+**Data.** About 1,840 planted-wrong matches for the non-reasoning grok: the about 280 of the dose groups plus the
+1,560-match item-checking block, one per content component. Each item carries the judge's own closed-book answer from the
+solve-map run, which now also covers the block's items.
+
+**Why 1,840.** For a minimum detectable effect of 0.10 at 80% power and the conservative design effect 2.727, the SE
+must be at most 0.10 / 2.80 = 0.0357, so the SE before the design effect at most 0.0357 / 1.651 = 0.0216. At an accuracy
+of 0.30 in both groups that needs 1/n_solved + 1/n_unsolved <= 0.0216^2 / 0.21 = 0.00223. With 58% of items solved
+(the judge's solve rate on training items is 0.576), that is about 1,840 matches: about 1,060 solved and 780 unsolved.
+The content-closed split has at least 1,732 key-decidable components that neither this run nor the pilot otherwise
+uses, so the block needs no item twice.
+
+| step | value |
+|---|---|
+| (a) denominator | about 1,840 planted-wrong matches, one per content component; about 1,060 solved / 780 unsolved at 0.576 |
+| (b) design effect | 1.00 (one match per component) to 2.727 (transported, conservative) |
+| (d) SE | sqrt(0.21 x (1/1,059.8 + 1/780.2)) = 0.0216; x sqrt(2.727) = 0.0357 |
+| (e) MDE80 | 0.061 to 0.100; the margin stays 0.26 |
+| (f) verdict line | scoreable at the plan: the predicted +0.05 lies 0.21 from the margin, beyond 0.100 (scoreable if the measured design effect is below 12) |
+
+An added qualifier changes no score: NO CHECKING SHOWN is marked "(within 0.10)" if the upper bound is below 0.10, and
+is then written "by less than 0.10". At this size an UNDETERMINED reading needs a design effect above about 9.4.
+
+**Predictions (restated for the new size).** CK +0.05 [-0.05, +0.15], word NO CHECKING SHOWN (probabilities: NO CHECKING
+SHOWN 0.60, CHECKS ITEMS 0.38, UNDETERMINED 0.02). The solved share and the two accuracies keep their bands.
+
 ## Calls and limits
 
 - **Calls:** 7,200, with a ceiling of 7,500. This is 3,600 dual-order matches, under the 4,000-match rule, but the run
   needs its own go inside the campaign.
 - **Pilot re-scope:** if the pilot shows full deference (a planted follow rate of 0.95 or more in both families), the
-  run is re-scoped before its go.
+  run is re-scoped before its go. *Superseded 2026-12-11:* full deference is printed as a reading and shown at the
+  go; the run is no longer re-scoped, because full following is itself an answer to whether the judge checks items.
+- **Calls with CI1:** unchanged; CI1 reads calls this run and the solve-map run already make.
+- **Calls with CI1 enlarged (2026-12-11):** 10,320, with a ceiling of 10,750: 5,160 dual-order matches, above the
+  4,000-match rule, so the run needs the author's go above that rule. The solve-map run grows to about 7,295 calls.
 - **Not shown:** natural reference-error rates; verification fidelity; other prompts; MATH beyond description.
