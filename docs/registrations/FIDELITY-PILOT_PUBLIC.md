@@ -146,3 +146,47 @@ framework can give meaningful results with these judges at these sizes.
   - No stop ever depends on a verdict.
 - **Labels:** content-closed split; a detector, not evidence. Pilot verdicts are never pooled with campaign verdicts.
 - **Not shown:** any judge's fidelity, deference size or reliance on the prior; MATH; the reasoning-reference arm.
+
+## Amendment 2026-12-11b (pre-data; before any code change or model call)
+
+**Why.** A review of the pilot's code, before any call, found that GO-7's design-effect gate could not pass at any
+budget. The bar (2.87) is a design effect on the usual scale, where data with no clustering give 1. The registered
+statistic was a two-way bootstrap ratio (resampling content components and contestants together). That ratio is about
+6.3 on this draw even when there is no clustering at all, because the bootstrap counts the item-level noise several
+times. The author asked for the bar to be re-derived before any data, with a check that data with no clustering pass.
+
+**What changes.** Only the statistic of GO-7's design-effect part. The bar is the design effect at which the upset
+run's primary MDE80, 2.80 x sqrt(0.50 x DEFF / 500), equals 0.15: 0.15^2 x 500 / (2.80^2 x 0.50) = 2.8699 (the "2.87"
+above is its rounding). The gate now measures the design effect on that same scale:
+
+- DEFF = e'Se / [s2 x (n - (1'S1 - n) / (n - 1))], where e is the indicator minus its mean over the n pooled rows (the
+  two primary judge families, one row per family and match), s2 = e'e / n, and S[i, j] = 1 when rows i and j share a
+  content component or any contestant. This is the dyadic-cluster-robust variance of the mean (Aronow, Samii and
+  Assenova 2015), divided by its exact expectation when the same values are shuffled, so data with no clustering
+  have expectation 1. It is computed for the KEY-arm agreement indicator and for the no-reference TIE indicator; the
+  larger is taken.
+- **The point decides:** PASS iff DEFF <= 2.8699; FAIL otherwise. If both indicators are constant (all 0 or all 1), the
+  gate is undetermined and the go / no-go rule returns to the registration record before any campaign proposal.
+- Printed beside and deciding nothing: the registered two-way bootstrap ratio, the component-only ratio, and the
+  bootstrap's own value under shuffling.
+- Prediction PP6's design-effect band, 1.5 [1.0, 2.7], is scored on the new statistic.
+
+**Why this option.** Restating the bar on the bootstrap's scale does not work: the bootstrap's excess is not a constant
+factor (about 6.3 with no clustering, about 3.8 to 4.3 with clustering), so a rescaled bar would pass draws whose true
+design effect is well above 2.87. Calibrating the bootstrap ratio by shuffling reads 1 with no clustering but shrinks
+real clustering, and a component-only ratio misses clustering by contestant. The new statistic was the only one checked
+that is close to the true design effect for every kind of clustering tried.
+
+**Check on the actual draw (no model call, no verdict read).** The 100 matches on 50 components and 37 contestants were
+reproduced exactly. With simulated indicators: no clustering passes with probability 0.9975 (the registered statistic:
+0.000); at a true design effect of 2.60 (by component) or 2.70 (by contestant), the new statistic's median is 2.61 or
+2.59, above the no-clustering 95th percentile with probability 0.84 or 0.77; at true design effects of 3.3 to 4.1 the
+gate fails with probability 0.70 to 0.89. The gate remains a planning reading on 50 components, decided on the point.
+
+**Also fixed in the code before any call:** the analysis computes no gate beyond the validity counts (GO-1 to GO-4,
+GO-10) unless every judge configuration's run is complete or stopped; a partial run is refused, never read.
+
+**For the campaign.** The campaign runs' deciding intervals use the same two-way bootstrap, which carries the excess
+above on top of the design effect, while their support calculations use the usual scale. A dated ruling on the
+campaign's deciding interval will be added and published before any campaign run; the campaign is not proposed before
+it. The pilot's calls, other gates and go / no-go rule do not change.

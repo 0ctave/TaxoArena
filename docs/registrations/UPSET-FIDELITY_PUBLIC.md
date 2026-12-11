@@ -163,3 +163,15 @@ the Brier score. Unless stated, the judge is the non-reasoning grok.
   not a measured belief.
 - **Not shown:** why the judge favours the stronger writer (style, length and confidence are confounded with strength);
   behaviour under an answer-only key; fresh items; human agreement; the frontier order.
+
+## Amendment 2026-12-11b (pre-data; before any code or model call)
+
+The design effect that the pilot measures, and that this run reads for planning (Support (b)) and for U4's upgrade
+(below 2.39), is now measured on the usual scale (1 with no clustering): a dyadic-cluster-robust design effect over
+content components and contestants, as amended in the pilot's excerpt. The thresholds do not change. The pilot's
+earlier statistic, a two-way bootstrap ratio, was about 6.3 even with no clustering.
+
+The deciding intervals here come from the same two-way bootstrap over components and contestants, which adds its own
+excess (about 6.3x on the pilot's draw with no clustering) on top of the design effect, while the support above uses
+the usual scale. A dated ruling on the deciding interval will be added and published before this run's go; this run is
+not proposed before it. The question, criteria, words, predictions and falsifiers are unchanged.

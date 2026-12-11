@@ -112,3 +112,12 @@ none) is compared with 1.73.
   ceil(480 x DEFF / 1.7324) MMLU-Pro matches per judge family (8 x (n + 120) calls; for example 523 matches and 5,144
   calls at 1.885, 756 and 7,008 at 2.727) and declining it (RL1 then leaves the multiplicity family).
 - RL1's words, predictions and falsifier, and run L, are unchanged.
+
+## Amendment 2026-12-11b (pre-data; before any code or model call)
+
+The design effect compared with 1.73 in the rule above is the pilot's design effect as amended on 2026-12-11: a
+dyadic-cluster-robust design effect over content components and contestants, on the usual scale (1 with no clustering),
+the scale on which 1.73 and the re-size formula were derived. The pilot's earlier statistic, a two-way bootstrap ratio,
+was about 6.3 even with no clustering and is never compared with 1.73. The rule, 1.73, the formula and the 2.727
+default are unchanged. RL1's deciding interval uses the campaign's two-way bootstrap, which adds its own excess on top
+of the design effect; a dated ruling on that interval will be added and published before run R's go.
