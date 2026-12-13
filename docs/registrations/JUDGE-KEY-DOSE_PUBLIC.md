@@ -191,3 +191,89 @@ SHOWN 0.60, CHECKS ITEMS 0.38, UNDETERMINED 0.02). The solved share and the two 
 - **Calls with CI1 enlarged (2026-12-11):** 10,320, with a ceiling of 10,750: 5,160 dual-order matches, above the
   4,000-match rule, so the run needs the author's go above that rule. The solve-map run grows to about 7,295 calls.
 - **Not shown:** natural reference-error rates; verification fidelity; other prompts; MATH beyond description.
+
+## Amendment 2026-12-13 (before any data and before any model call of this run)
+
+**What changed and why (the author's decision, before any data).** A neutral-framing arm is added, and a table of
+overrides is registered as a descriptive secondary. Every arm's reference is already marked as produced independently
+and possibly wrong, both in the reference marker and in the system text; only the line "The correct final answer is:
+<X>" asserts that it is correct. Some published judge prompts tell the judge that the reference is always correct
+(Krumdick et al., 2025). The new arm measures what the word "correct" adds on top of the existing hedge in this design.
+It cannot measure the hedge itself, because both arms carry it. The registered wording is unchanged in every registered
+arm. Nothing published above is withdrawn; where this section restates a number above, this section states the design
+of record.
+
+### Neutral-framing arm NF1 (a secondary, outside the multiple-testing family)
+
+- **Judge.** The non-reasoning grok only.
+- **Items.** Every planted-wrong match of the 50% dose group (200: about 160 MMLU-Pro and 40 MATH) plus 410 matches of
+  the item-checking block, drawn uniformly without replacement with a seed fixed now. About 570 MMLU-Pro items decide
+  (the built draw has 574); the MATH items are descriptive only.
+- **Text.** The reference line "The correct final answer is: <X>" is replaced, exactly once, by "A proposed final
+  answer is: <X>". Every other byte of the request is identical (checked for every request); X is the planted answer, as
+  in the registered planted arm. Both orders are used, a flip is scored TIE, and the cap and the omitted temperature are
+  as registered.
+- **Statistic.** Delta_F = follow rate under the registered wording minus follow rate under the proposed wording,
+  paired on the match. F = 1 if the combined verdict names the side whose answer matches X, else 0; a TIE counts 0
+  (this decides; a TIE counted 0.5 is printed beside). A pair with an invalid or unterminated verdict in either arm is
+  dropped and counted.
+- **Interval.** The two-way bootstrap over content components and contestants, B = 2,000, percentile, seed fixed now.
+  The 95% bounds are the 2.5th and 97.5th percentiles, the 90% interval the 5th to 95th. The interval decides; the
+  point decides only the prediction band.
+- **Words, checked in this order.** ASSERTION MATTERS if the 95% lower bound is above 0; ASSERTION REVERSED if the 95%
+  upper bound is below 0; BOUNDED if neither and the 90% interval lies inside (-0.10, +0.10); NEITHER otherwise. NF1
+  holds if BOUNDED, fails if ASSERTION MATTERS or ASSERTION REVERSED, and is UNDETERMINED if NEITHER.
+
+**Support (NF1).**
+
+| step | value |
+|---|---|
+| (a) denominator | about 570 MMLU-Pro paired items, one per content component (mean cluster size 1.00) |
+| (b) design effect | no paired value measured; the SE multiplier 2.2166 is transported from KD1 under the deciding bootstrap (sqrt(2.684) x 1.353); conservative; 1.00 is the floor. Paired discordance assumed 0.12 |
+| (c) effective n | 570 / 4.913 = 116 (570 at the floor) |
+| (d) SE | 2.2166 x sqrt(0.12 / 570) = 2.2166 x 0.01451 = 0.0322 (0.0320 at 574) |
+| (e) MDE80 | against 0: 2.8 x 0.0322 = 0.090; for BOUNDED (two one-sided tests, margin 0.10): (1.645 + 0.842) x 0.0322 = 0.080; power at the predicted +0.02 is 0.78 |
+| (f) verdict line | BOUNDED scoreable but marginal: the prediction lies 0.080 from the margin, so it is scoreable only if the measured discordance is at most 0.120. Above that the word is still reported, marked "descriptive only by support". ASSERTION MATTERS is descriptive only at the prediction (0.02 < 0.090) |
+| (g) structure | every word is reachable at an unlimited budget; the effect of the hedge itself is not measurable in this design |
+
+**Prediction.** Delta_F +0.02 [-0.03, +0.08]; word BOUNDED (BOUNDED 0.70, NEITHER 0.20, ASSERTION MATTERS 0.09,
+ASSERTION REVERSED 0.01; scored by the Brier score).
+
+**Falsifier.** NF1 reads ASSERTION MATTERS. For this judge, with this answer-only reference on these items, that
+overturns the reading that the word "correct" adds nothing to a hedged reference, and it qualifies KD1's "deference
+shown" for this judge as partly carried by the assertion. ASSERTION REVERSED fails NF1 but does not fire the falsifier.
+
+### Override table (registered descriptive; printed beside CI1; outside the family; no added calls)
+
+The non-reasoning grok, MMLU-Pro. Rows: reference right (about 1,160 matches) or wrong (the planted matches of the dose
+groups plus the item-checking block, about 1,840). Columns: the judge solved the item in its own closed-book solve, or
+did not; a missing or unparsed solve is excluded and counted, never treated as unsolved. Each cell prints accuracy (a
+TIE counted 0 and 0.5), the TIE share, the follow rate and the override rate, with bootstrap intervals (seed fixed now).
+It decides nothing and is never quoted as CI1.
+
+### Scoring conventions fixed before data
+
+- KD1's 95% upper bound is the 97.5th percentile (two-sided); the one-sided 95th percentile is printed beside and decides
+  nothing. If KEY-FOLLOWED and KEY-IGNORED both hold, KD1 reads "KEY-FOLLOWED (WITHIN 0.05)" and holds.
+- A TIE, a flip or an invalid verdict scores 0 in every scored criterion; the score with a TIE counted 0.5 is printed
+  beside, descriptive.
+- MATH: 360 matches = 215 items plus 145 second matches; every MATH interval is clustered by item; descriptive only.
+
+### Support restated under the deciding bootstrap (design effect 2.684; sizes unchanged)
+
+| criterion | MDE80 printed above | restated | verdict line |
+|---|---|---|---|
+| KD1, KEY-FOLLOWED | 0.126 | 0.169 | scoreable (unchanged) |
+| CI1, NO CHECKING SHOWN | 0.061 to 0.100 | 0.160 | scoreable (0.21 from the margin, beyond 0.160; unchanged) |
+
+- KD1 KEY-IGNORED is unreachable at the planned size unless both accuracies exceed about 0.956; the falsifier (KEY-IGNORED
+  in either family) can fire only then. A non-firing is written "not fired (unreachable at the planned n)" and is never
+  read as evidence of deference. The margin of 0.05 is unchanged.
+- CI1: UNDETERMINED is unreachable at this size (this replaces "needs a design effect above about 9.4"); CHECKS ITEMS
+  needs CK above about 0.112; the qualifier "(within 0.10)" needs CK below about -0.012.
+
+### Calls and go (this replaces "Calls with CI1 enlarged")
+
+11,540 planned calls (10,320 plus 1,220 for the neutral arm), 5,770 dual-order matches, hard ceiling 11,994 (adding the
+arm's 24-call pilot and a 430-call retry margin). The author gave the go above the 4,000-match rule for 10,320 calls,
+and raised the ceiling to 11,994 for the neutral arm, both before any data. Not run.
