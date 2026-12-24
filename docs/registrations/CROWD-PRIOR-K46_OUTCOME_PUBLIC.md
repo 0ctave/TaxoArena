@@ -114,6 +114,9 @@ NONE = without.
   criterion is scored in JUDGE-KEY-DOSE).
 - Anything causal about the reference: the matches with and without a reference are different items.
 - The best prior: at most 35 voters, 2024-era contestants, no item-difficulty model.
+  - Correction (2026-12-24): "2024-era contestants" is wrong in both directions; read "at most 35 voters, the other
+    contestants of the 37-model roster (mixed vintage, 2023 generation to the later gemini-3.1-pro_5-shots)". No number
+    or verdict changes.
 - That the crowd prior out-predicts the judge with a reference: the point is -0.009 and the interval contains 0. Nor
   that the judge without a reference picks wrong answers the crowd gets right: the deficit is abstention.
 - That the judge resists plausibility (both key-side qualifiers are descriptive), or that the crowd measures

@@ -161,6 +161,8 @@ the Brier score. Unless stated, the judge is the non-reasoning grok.
   - No stop ever depends on a verdict.
 - **Labels:** content-closed split; relative to these judges and these 2024-era contestants. G is a behavioural gap,
   not a measured belief.
+  - Correction (2026-12-24): "2024-era" is wrong in both directions; read "these contestants (the 37-model roster, of
+    mixed vintage: 2023 generation to the later gemini-3.1-pro_5-shots)". No criterion, bar or label otherwise changes.
 - **Not shown:** why the judge favours the stronger writer (style, length and confidence are confounded with strength);
   behaviour under an answer-only key; fresh items; human agreement; the frontier order.
 

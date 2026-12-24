@@ -112,6 +112,8 @@ Quoted from the record; internal identifiers are replaced as listed below the qu
 > resolves only a drift of about 0.31 in b; says nothing about why the reasoning judge differs or about verification
 > compute, and proposes no fix]
 
+Correction (2026-12-24): "37 2024-era contestants" in the sentence above is wrong in both directions (the roster of 37 holds about 11 models of the 2023 generation and the later-generation gemini-3.1-pro_5-shots, its strongest member); read "37 contestants of mixed vintage (2023 generation to the later gemini-3.1-pro_5-shots; arx_0314, arx_3, iask_pro and deepseek-chat-v2_5 undated)". No number, verdict or label changes.
+
 Replaced identifiers: the two judges' internal short names (here "the reasoning judge" and "the non-reasoning judge");
 the internal names of the content-key check, the two rosters, the recipe's request note, the drift check, the
 item-checking block, the dose groups and the dose-groups-only readout; JUDGE-KEY-DOSE is written in full.

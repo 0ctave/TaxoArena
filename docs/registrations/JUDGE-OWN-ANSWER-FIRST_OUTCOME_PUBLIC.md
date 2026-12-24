@@ -157,6 +157,8 @@ Quoted from the record; internal identifiers are replaced as listed below the qu
 > instrument and class K is not randomised; turn 1 in the majority option ordering; measured DEFF 7.090 (n_eff 107.3,
 > MDE80 0.0706); says nothing about any recipe, belief inside the model, other judges or other corpora]
 
+Correction (2026-12-24): "37 2024-era contestants" in the sentence above is wrong in both directions (the roster of 37 holds about 11 models of the 2023 generation and the later-generation gemini-3.1-pro_5-shots, its strongest member); read "37 contestants of mixed vintage (2023 generation to the later gemini-3.1-pro_5-shots; arx_0314, arx_3, iask_pro and deepseek-chat-v2_5 undated)". No number, verdict or label changes.
+
 Replaced identifiers: the judge's internal short name (here "the judge"); the internal names of the content-key check,
 the recipe's request note, the roster and the majority option ordering.
 

@@ -105,6 +105,8 @@ Quoted from the record; internal identifiers are replaced as listed below the qu
 > NF1 DESCRIPTIVE-ONLY by its Support; measured DEFF 6.78 / 6.83 (KD1) and 7.12 (NF1) above the Supports' 4.913; posted
 > across two calendar days (rollover guard), fingerprint guard vacuous]
 
+Correction (2026-12-24): "37 2024-era contestants" in the sentence above is wrong in both directions (the roster of 37 holds about 11 models of the 2023 generation and the later-generation gemini-3.1-pro_5-shots, its strongest member); read "37 contestants of mixed vintage (2023 generation to the later gemini-3.1-pro_5-shots; arx_0314, arx_3, iask_pro and deepseek-chat-v2_5 undated)". No number, verdict or label changes.
+
 Replaced identifiers: the two judges' internal short names (here "family A" and "family B"); the internal names of the
 content-key check, the MATH descriptive-only rule, the two rosters and the recipe's request note; the name of the NF1
 falsifier.

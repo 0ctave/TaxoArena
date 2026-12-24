@@ -107,6 +107,9 @@ descriptive only unless the NONE count reaches 165.
 - That the judge checks items: beating a crowd with a reference may be following the reference.
 - Anything causal about the reference: ONE and NONE are different items.
 - The best possible prior: 35 voters at most, 2024-era contestants; no item-difficulty model.
+  - Correction (2026-12-24): "2024-era contestants" is wrong in both directions; read "35 voters at most, the other
+    contestants of the 37-model roster (mixed vintage, 2023 generation to the later gemini-3.1-pro_5-shots)". No
+    criterion or bar changes.
 - Generality: one judge recipe, 2 of 14 categories, 37 contestants, multiple choice, key-decidable matches only.
 - Anything about a crowd used as a reference.
 - Stability: the verdicts are not re-run.
